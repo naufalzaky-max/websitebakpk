@@ -8,6 +8,7 @@ Pengaduan disimpan di database SQLite.
 - `app.js`: logika front-end (memanggil API)
 - `server.py`: server Python + database SQLite (hanya pustaka bawaan, tanpa pip install)
 - `admin.html` + `admin.js`: halaman admin (`/admin`)
+- `PANDUAN.md`: panduan penggunaan untuk mahasiswa dan admin (langkah demi langkah)
 - `point.md`: catatan diskusi pengembangan
 
 ## Menjalankan

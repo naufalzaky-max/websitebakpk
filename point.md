@@ -102,3 +102,8 @@ Terakhir diperbarui: 2 Desember 2026
   4. Data tidak valid: sandi kurang dari 8 karakter, atau NIM/email sudah terdaftar.
 - Cara benar: jalankan `python3 server.py` (di Windows bisa `python server.py` atau `py server.py`), biarkan terminal terbuka, lalu buka `http://localhost:8000`.
 - Perbaikan kode: pesan error di website kini menjelaskan penyebabnya (file://, server mati, server lain); server mengembalikan pesan JSON dan mencetak detail di terminal bila ada error tak terduga; hash password punya cadangan PBKDF2 untuk Python tanpa dukungan scrypt.
+
+## Sesi 5: Panduan Penggunaan
+
+- Dibuat `PANDUAN.md`: cara menyalakan server (Windows PowerShell/CMD, macOS/Linux), panduan mahasiswa (daftar, masuk, kirim pengaduan, pantau status, keluar), panduan admin (masuk /admin, statistik, cari/filter, ubah status, ekspor CSV), perawatan rutin, tabel masalah umum, dan batasan versi saat ini.
+- Tautan ke panduan ditambahkan di README.md.
