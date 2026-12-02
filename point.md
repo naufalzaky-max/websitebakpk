@@ -107,3 +107,30 @@ Terakhir diperbarui: 2 Desember 2026
 
 - Dibuat `PANDUAN.md`: cara menyalakan server (Windows PowerShell/CMD, macOS/Linux), panduan mahasiswa (daftar, masuk, kirim pengaduan, pantau status, keluar), panduan admin (masuk /admin, statistik, cari/filter, ubah status, ekspor CSV), perawatan rutin, tabel masalah umum, dan batasan versi saat ini.
 - Tautan ke panduan ditambahkan di README.md.
+
+## Sesi 6: Versi Google Apps Script (Code.gs, Setup.gs, index.html)
+
+### Permintaan
+- Dibuatkan file `Code.gs`, `Setup.gs`, dan `index.html` (versi Google Apps Script).
+
+### Yang dibuat (folder `apps-script/`)
+- `Code.gs`: backend (apiRegister, apiLogin, apiLogout, apiMe, apiBuatPengaduan, apiRiwayat, apiAdminList, apiAdminStatus). Database = Google Sheets (sheet Users, Sessions, Pengaduan). Fungsi berakhiran `_` privat.
+- `Setup.gs`: `setupDatabase()` membuat file Sheets + header + kunci admin (sekali jalan, aman dijalankan ulang), `tampilkanInfo()`, `resetKunciAdmin()`, `cekDatabase()`. Hanya mau dijalankan pemilik dari editor.
+- `index.html`: tampilan website + dashboard admin dalam satu halaman (tautan "Admin BAKPK" di footer), memakai `google.script.run`.
+- `appsscript.json`: zona waktu Asia/Jakarta, Web App (Execute as: Me, akses Anyone).
+- `PANDUAN-APPS-SCRIPT.md`: langkah memasang, setup, deploy, pemakaian, masalah umum.
+
+### Keamanan
+- Kata sandi: SHA-256 berulang 1000x + garam acak (lebih lemah dari scrypt versi server.py).
+- Token sesi disimpan sebagai hash; sesi 7 hari; pembatas 10 percobaan gagal per 5 menit (login per akun, admin global).
+- Kunci admin di Script Properties, dibandingkan dengan perbandingan konstan-waktu.
+- Semua sel ditulis sebagai teks (isi berawalan "=" tidak jadi rumus Sheets); teks pengguna ditampilkan lewat textContent.
+- LockService mencegah bentrok tulis dan nomor tiket ganda.
+
+### Hasil uji
+- 45 uji lolos pada simulasi layanan Google di Node (setup, register, login, sesi, pengaduan, admin, anonim, pembatas, error). Uji di Google Apps Script sungguhan belum dilakukan.
+- Belum teruji di Google sungguhan: kecepatan hash (HASH_ROUNDS), tampilan di iframe Web App.
+
+### Catatan
+- Ubah kode lalu deploy sebagai "New version", jika tidak URL lama tetap memakai kode lama.
+- Jangan edit manual kolom id/tiket/pass_hash di Sheets.

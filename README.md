@@ -31,3 +31,8 @@ mencari/memfilter pengaduan, membuka detail, mengubah status, dan mengekspor CSV
 
 ## Catatan
 Ini prototipe. Untuk penggunaan publik: pasang HTTPS, backup `bakpk.db` berkala, dan sesuaikan teks profil/kontak dengan data resmi.
+
+## Versi Google Apps Script (tanpa server sendiri)
+Folder [`apps-script/`](apps-script/) berisi versi yang berjalan di Google Apps Script dengan database Google Sheets:
+`Code.gs`, `Setup.gs`, `index.html`, dan `appsscript.json`. Langkah memasang ada di
+[`apps-script/PANDUAN-APPS-SCRIPT.md`](apps-script/PANDUAN-APPS-SCRIPT.md).
