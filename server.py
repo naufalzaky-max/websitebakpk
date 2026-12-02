@@ -30,7 +30,10 @@ SESSION_DAYS = 7
 MAX_BODY = 20_000
 KATEGORI = {"Akademik", "Fasilitas", "Kemahasiswaan", "Administrasi", "Lainnya"}
 STATUS = {"Diterima", "Diverifikasi", "Diproses", "Selesai", "Ditolak"}
-STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js"}
+STATIC = {
+    "/": "index.html", "/index.html": "index.html", "/app.js": "app.js",
+    "/admin": "admin.html", "/admin.html": "admin.html", "/admin.js": "admin.js",
+}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 SCHEMA = """
@@ -213,6 +216,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        if name.startswith("admin"):
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(data)
 

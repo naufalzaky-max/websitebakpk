@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | BAKPK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12326b;--navy-d:#0b2149;--blue:#2563eb;--gold:#f5b50a;--bg:#f5f7fb;--text:#1c2740;--muted:#667189;--line:#e3e8f2;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.9rem;border:2px solid transparent;cursor:pointer;transition:.15s}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1d4ed8}
+.btn-line{background:#fff;border-color:var(--line);color:var(--navy)}.btn-line:hover{border-color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+input,select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-size:.92rem}
+input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+
+header{background:linear-gradient(135deg,var(--navy-d),var(--navy));color:#fff}
+.bar{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:.8rem}
+.brand small{font-weight:600;color:#b9c8e8;margin-left:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+
+/* login */
+#gate{max-width:420px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 20px 40px rgba(18,50,107,.08)}
+#gate h1{font-size:1.4rem;color:var(--navy);margin-bottom:4px}
+#gate p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+#gate input{width:100%;margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:10px;font-size:.88rem;margin-bottom:12px;display:none;background:#fdeaea;color:#7f1d1d;border:1px solid #f5bcbc}
+.msg.show{display:block}
+
+/* dashboard */
+#app{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stat span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.stat b{font-size:1.7rem;color:var(--navy);line-height:1.2}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.tools input[type=search]{flex:1;min-width:200px}
+.spacer{flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:720px}
+th{background:#f0f4fb;text-align:left;padding:12px 14px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f7f9fe}
+.subj{font-weight:700;color:var(--navy)}
+.small{font-size:.82rem;color:var(--muted)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.s-Diterima{background:#fff3cd;color:#7a5b00}
+.s-Diverifikasi{background:#e0ecff;color:#1e40af}
+.s-Diproses{background:#ede4ff;color:#5b21b6}
+.s-Selesai{background:#e0f5e8;color:#14532d}
+.s-Ditolak{background:#fde4e4;color:#7f1d1d}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* detail */
+.modal{position:fixed;inset:0;background:rgba(8,18,44,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:560px;max-height:92vh;overflow:auto;position:relative}
+.x{position:absolute;top:12px;right:16px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.box h2{font-size:1.2rem;color:var(--navy);margin:4px 0 12px;padding-right:24px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-bottom:14px;font-size:.88rem}
+.meta dt{color:var(--muted);font-size:.76rem;font-weight:600;text-transform:uppercase}
+.meta dd{font-weight:600;overflow-wrap:anywhere}
+.pesan{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;margin-bottom:16px}
+.upd{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.84rem;margin-top:10px;min-height:1.2em}
+.note.ok{color:#15803d}.note.err{color:#b91c1c}
+@media(max-width:600px){.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="logo">BK</span> BAKPK <small>Admin</small></div>
+    <div><a href="/" class="btn btn-line" style="padding:7px 14px">Lihat Website</a>
+    <button class="btn btn-line" id="logoutBtn" style="padding:7px 14px;display:none">Keluar</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gate">
+    <h1>Masuk Admin</h1>
+    <p>Masukkan kunci admin yang diatur saat menjalankan server (<code>BAKPK_ADMIN_KEY</code>).</p>
+    <div class="msg" id="gateMsg"></div>
+    <form id="gateForm">
+      <input type="password" id="key" placeholder="Kunci admin" autocomplete="current-password" required>
+      <button class="btn btn-blue" style="width:100%;justify-content:center" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <section id="app">
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Cari tiket, subjek, isi, atau nama...">
+      <select id="fStatus"><option value="">Semua status</option></select>
+      <select id="fKat"><option value="">Semua kategori</option></select>
+      <button class="btn btn-line" id="reload">Muat ulang</button>
+      <button class="btn btn-blue" id="csv">Ekspor CSV</button>
+    </div>
+    <div class="card"><div class="scroll">
+      <table>
+        <thead><tr><th>Tiket</th><th>Pengaduan</th><th>Pelapor</th><th>Tanggal</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">Belum ada pengaduan yang cocok.</div>
+    </div></div>
+  </section>
+</main>
+
+<div class="modal" id="detail">
+  <div class="box">
+    <button class="x" id="closeBtn" aria-label="Tutup">×</button>
+    <span class="badge" id="d_status"></span>
+    <h2 id="d_subjek"></h2>
+    <dl class="meta">
+      <div><dt>Tiket</dt><dd id="d_tiket"></dd></div>
+      <div><dt>Kategori</dt><dd id="d_kat"></dd></div>
+      <div><dt>Pelapor</dt><dd id="d_nama"></dd></div>
+      <div><dt>NIM / Prodi</dt><dd id="d_nim"></dd></div>
+      <div><dt>Email</dt><dd id="d_email"></dd></div>
+      <div><dt>Dikirim</dt><dd id="d_tgl"></dd></div>
+    </dl>
+    <div class="pesan" id="d_pesan"></div>
+    <div class="upd">
+      <select id="d_sel"></select>
+      <button class="btn btn-blue" id="d_save">Simpan status</button>
+    </div>
+    <div class="note" id="d_note"></div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

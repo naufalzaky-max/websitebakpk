@@ -67,6 +67,27 @@ Terakhir diperbarui: 2 Desember 2026
 - Register, duplikat, login salah/benar, kirim pengaduan, validasi pesan pendek, riwayat, akses admin, dan penyamaran anonim: semua lolos.
 
 ### Catatan / langkah lanjutan
-- Untuk dipakai publik: pasang HTTPS (reverse proxy), ganti ke MySQL/PostgreSQL jika perlu, dan buat halaman admin di front-end.
+- Untuk dipakai publik: pasang HTTPS (reverse proxy), ganti ke MySQL/PostgreSQL jika perlu.
 - Backup: salin file `bakpk.db` secara berkala.
 - Belum ada: upload lampiran, reset password, verifikasi email.
+
+## Sesi 3: GitHub dan Halaman Admin
+
+### GitHub
+- Repo: https://github.com/naufalzaky-max/Website-BAKPK (branch `main`).
+- Commit pertama berisi index.html, app.js, server.py, point.md, README.md, .gitignore.
+- `bakpk.db` sengaja di-ignore (berisi data akun mahasiswa), jangan di-commit.
+
+### Halaman admin (`/admin`)
+- File: `admin.html` + `admin.js`; route ditambahkan di `server.py`.
+- Masuk memakai kunci `BAKPK_ADMIN_KEY` (disimpan di sessionStorage, hilang saat tab ditutup).
+- Fitur: kartu statistik per status, cari (tiket/subjek/isi/nama/NIM), filter status dan kategori, detail pengaduan, ubah status (Diterima, Diverifikasi, Diproses, Selesai, Ditolak), ekspor CSV.
+- Pelapor anonim tampil sebagai "(anonim)".
+- Keamanan: teks pengguna ditampilkan dengan textContent (aman dari XSS), CSV dilindungi dari injeksi rumus Excel, halaman admin memakai X-Frame-Options DENY dan no-store.
+- Hasil uji: halaman termuat, key salah ditolak, update status valid/tidak valid/tiket tidak ada, update tanpa key ditolak, status baru terlihat di riwayat pelapor, file server.py dan bakpk.db tidak bisa diunduh lewat web.
+
+### Langkah lanjutan
+1. Pakai kunci admin yang panjang dan acak, jangan dibagikan; pasang HTTPS sebelum dipakai publik.
+2. Balasan/tanggapan admin yang terlihat oleh pelapor.
+3. Upload lampiran bukti, reset password, verifikasi email.
+4. Halaman cek status via nomor tiket.
