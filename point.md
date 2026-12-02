@@ -1,0 +1,72 @@
+# Catatan Diskusi (point.md)
+
+Terakhir diperbarui: 2 Desember 2026
+
+## Sesi 1: Website Pengaduan Mahasiswa BAKPK
+
+### Permintaan
+- Peran: Claude sebagai website designer.
+- Pengguna: mahasiswa, projek pembuatan website untuk BAKPK.
+- Tujuan: website pengaduan mahasiswa online.
+- Fitur wajib: **Profil, Form Pesan, Login, Register, CTA**.
+
+### Yang sudah dibuat (`index.html`)
+- Satu file HTML/CSS/JS, tanpa framework, responsif (desktop & HP).
+- **Navbar**: menu Beranda, Profil, Alur, Form Pesan, Kontak + tombol Masuk/Daftar.
+- **Hero + CTA**: judul, tombol "Sampaikan Pengaduan", kartu komitmen layanan.
+- **Profil**: tentang BAKPK, visi, misi, 3 kategori (Akademik, Fasilitas, Kemahasiswaan).
+- **Alur layanan**: 4 langkah (Daftar, Isi Form, Verifikasi, Tindak Lanjut).
+- **Form Pesan**: nama, NIM, email, kategori, subjek, isi, opsi anonim, nomor tiket, riwayat pengaduan.
+- **Login & Register**: modal popup, validasi form, password di-hash SHA-256 (client side).
+- **CTA penutup** + footer.
+
+### Catatan teknis
+- Ini **prototipe front-end**: data (akun, pengaduan) disimpan di `localStorage` browser, belum ada server.
+- Untuk produksi: butuh backend (mis. Laravel / Node.js / PHP) + database (MySQL/PostgreSQL), hashing password di server (bcrypt), dan halaman admin untuk BAKPK menanggapi pengaduan.
+- Teks profil, visi-misi, kontak, dan nama institusi masih **placeholder**, ganti dengan data resmi.
+- Warna: navy `#12326b`, biru `#2563eb`, emas `#f5b50a` (mudah diubah di `:root` pada CSS).
+
+### Langkah lanjutan yang bisa dikerjakan
+1. Halaman admin/dashboard untuk mengelola dan membalas pengaduan.
+2. Backend + database sungguhan.
+3. Upload lampiran bukti (foto/PDF) di form pengaduan.
+4. Halaman cek status via nomor tiket.
+5. Ganti logo "BK" dengan logo resmi BAKPK.
+
+## Sesi 2: Database untuk Pesan Pengaduan
+
+### Permintaan
+- Buat database untuk menyimpan pesan yang dikirim, lalu sambungkan ke website.
+
+### Yang sudah dibuat
+- `server.py`: server Python (hanya pustaka bawaan, tanpa pip install) + database **SQLite** `bakpk.db` (dibuat otomatis saat pertama dijalankan).
+- `app.js`: logika front-end yang kini memakai API server (menggantikan `localStorage`).
+- `index.html`: skrip inline dipindah ke `app.js`.
+
+### Struktur database
+- `users`: id, nama, nim (unik), prodi, email (unik), pass_hash (scrypt + salt), created_at.
+- `sessions`: token_hash, user_id, expires_at (masa berlaku 7 hari).
+- `pengaduan`: id, tiket (BKP-0001, dst.), user_id, kategori, subjek, pesan, anonim, status, created_at, updated_at.
+
+### API
+- `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`
+- `POST /api/pengaduan` (kirim), `GET /api/pengaduan` (riwayat milik sendiri)
+- Admin (butuh header `X-Admin-Key`): `GET /api/admin/pengaduan`, `POST /api/admin/status` (ubah status: Diterima, Diverifikasi, Diproses, Selesai, Ditolak). Identitas pelapor anonim disamarkan.
+
+### Cara menjalankan
+1. Simpan `index.html`, `app.js`, `server.py` dalam satu folder.
+2. Jalankan: `python3 server.py` lalu buka `http://localhost:8000` (jangan buka index.html langsung dari folder).
+3. Opsional admin: `BAKPK_ADMIN_KEY="kunci-rahasia" python3 server.py`.
+4. Lihat isi database dengan aplikasi **DB Browser for SQLite** (buka `bakpk.db`).
+
+### Keamanan yang sudah ada
+- Password di-hash di server (scrypt), token sesi disimpan dalam bentuk hash.
+- Query berparameter (aman dari SQL injection), validasi di server, batas 10 percobaan login per 5 menit per IP.
+
+### Hasil uji
+- Register, duplikat, login salah/benar, kirim pengaduan, validasi pesan pendek, riwayat, akses admin, dan penyamaran anonim: semua lolos.
+
+### Catatan / langkah lanjutan
+- Untuk dipakai publik: pasang HTTPS (reverse proxy), ganti ke MySQL/PostgreSQL jika perlu, dan buat halaman admin di front-end.
+- Backup: salin file `bakpk.db` secara berkala.
+- Belum ada: upload lampiran, reset password, verifikasi email.

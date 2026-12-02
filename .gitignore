@@ -1,0 +1,8 @@
+# Database lokal berisi data pengguna, jangan di-upload
+*.db
+*.db-journal
+
+__pycache__/
+*.pyc
+.env
+.DS_Store
