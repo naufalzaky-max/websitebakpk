@@ -11,16 +11,22 @@ async function api(path, method = 'GET', body){
   const headers = {'Content-Type': 'application/json'};
   const t = tokenStore.get();
   if(t) headers['Authorization'] = 'Bearer ' + t;
+  if(location.protocol === 'file:'){
+    throw new Error('Halaman dibuka langsung dari file, jadi belum terhubung ke database. Jalankan "python3 server.py" lalu buka http://localhost:8000 di browser.');
+  }
   let res;
   try{
     res = await fetch(path, {method, headers, body: body ? JSON.stringify(body) : undefined});
   }catch(e){
-    throw new Error('Tidak dapat terhubung ke server. Pastikan server.py sedang berjalan.');
+    throw new Error('Tidak dapat terhubung ke server. Pastikan server.py sedang berjalan (python3 server.py) dan Anda membuka alamat yang ditampilkan di terminal, mis. http://localhost:8000.');
   }
-  let data = {};
+  let data = null;
   try{ data = await res.json() }catch(e){}
-  if(!res.ok) throw new Error(data.error || 'Terjadi kesalahan.');
-  return data;
+  if(!res.ok){
+    if(data && data.error) throw new Error(data.error);
+    throw new Error('Server menjawab kode ' + res.status + ' tanpa pesan. Pastikan halaman dibuka lewat server.py (http://localhost:8000), bukan Live Server atau server lain.');
+  }
+  return data || {};
 }
 
 function show(el, type, msg){ el.className = 'alert ' + type; el.textContent = msg; }

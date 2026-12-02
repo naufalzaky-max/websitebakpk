@@ -91,3 +91,14 @@ Terakhir diperbarui: 2 Desember 2026
 2. Balasan/tanggapan admin yang terlihat oleh pelapor.
 3. Upload lampiran bukti, reset password, verifikasi email.
 4. Halaman cek status via nomor tiket.
+
+## Sesi 4: Perbaikan masalah tidak bisa membuat akun
+
+- Gejala: pengguna tidak bisa register lewat website. Di sisi server, register/login lolos uji curl, jadi penyebab paling mungkin ada di cara membuka website.
+- Penyebab yang paling sering:
+  1. `index.html` dibuka langsung dari folder (alamat `file:///...`), sehingga tidak terhubung ke server/database.
+  2. Dibuka lewat Live Server (mis. port 5500) atau server lain, bukan `server.py`.
+  3. `server.py` belum dijalankan atau terminalnya tertutup.
+  4. Data tidak valid: sandi kurang dari 8 karakter, atau NIM/email sudah terdaftar.
+- Cara benar: jalankan `python3 server.py` (di Windows bisa `python server.py` atau `py server.py`), biarkan terminal terbuka, lalu buka `http://localhost:8000`.
+- Perbaikan kode: pesan error di website kini menjelaskan penyebabnya (file://, server mati, server lain); server mengembalikan pesan JSON dan mencetak detail di terminal bila ada error tak terduga; hash password punya cadangan PBKDF2 untuk Python tanpa dukungan scrypt.

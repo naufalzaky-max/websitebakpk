@@ -18,6 +18,7 @@ import re
 import secrets
 import sqlite3
 import time
+import traceback
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -84,16 +85,26 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def hash_password(password, salt=None):
+def hash_password(password, salt=None, method=None):
+    """Format tersimpan: 'salt$hash' (scrypt) atau 'p$salt$hash' (PBKDF2, cadangan
+    untuk Python yang dibangun tanpa dukungan scrypt)."""
     salt = salt or secrets.token_bytes(16)
-    h = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32)
-    return salt.hex() + "$" + h.hex()
+    method = method or ("scrypt" if hasattr(hashlib, "scrypt") else "pbkdf2")
+    if method == "scrypt":
+        h = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32)
+        return salt.hex() + "$" + h.hex()
+    h = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600_000, dklen=32)
+    return "p$" + salt.hex() + "$" + h.hex()
 
 
 def verify_password(password, stored):
     try:
-        salt_hex, _ = stored.split("$")
-        return hmac.compare_digest(hash_password(password, bytes.fromhex(salt_hex)), stored)
+        parts = stored.split("$")
+        if len(parts) == 3 and parts[0] == "p":
+            return hmac.compare_digest(hash_password(password, bytes.fromhex(parts[1]), "pbkdf2"), stored)
+        if len(parts) == 2 and hasattr(hashlib, "scrypt"):
+            return hmac.compare_digest(hash_password(password, bytes.fromhex(parts[0]), "scrypt"), stored)
+        return False
     except ValueError:
         return False
 
@@ -170,8 +181,27 @@ class Handler(BaseHTTPRequestHandler):
         key = self.headers.get("X-Admin-Key", "")
         return bool(ADMIN_KEY) and hmac.compare_digest(key, ADMIN_KEY)
 
-    # ---------- GET ----------
+    # ---------- pembungkus: error tak terduga dijawab JSON dan dicetak di terminal ----------
+    def _safe(self, fn):
+        try:
+            fn()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception:
+            traceback.print_exc()
+            try:
+                self.error(500, "Terjadi kesalahan di server. Lihat jendela terminal tempat server.py berjalan.")
+            except Exception:
+                pass
+
     def do_GET(self):
+        self._safe(self._get)
+
+    def do_POST(self):
+        self._safe(self._post)
+
+    # ---------- GET ----------
+    def _get(self):
         path = self.path.split("?")[0]
         if path in STATIC:
             return self.serve_file(STATIC[path])
@@ -223,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     # ---------- POST ----------
-    def do_POST(self):
+    def _post(self):
         path = self.path.split("?")[0]
         ip = self.client_address[0]
         data = self.read_json()
