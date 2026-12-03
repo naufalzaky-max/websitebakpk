@@ -174,6 +174,29 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
 .ad-note.ok{color:#15803d}.ad-note.err{color:#b91c1c}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:600px){.ad-meta{grid-template-columns:1fr}}
+
+/* SURAT */
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;padding:10px 16px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--blue);border-color:var(--blue)}
+.sr-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:6px 0 18px}
+.sr-type{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font:inherit;transition:.15s}
+.sr-type:hover{border-color:var(--blue)}
+.sr-type.on{border-color:var(--blue);background:#eef3ff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.sr-type b{display:block;color:var(--navy);font-size:.9rem;line-height:1.3;margin-bottom:4px}
+.sr-type small{color:var(--muted);font-size:.78rem;line-height:1.4;display:block}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.paper{padding:40px 48px;border:1px solid var(--line);border-radius:6px;min-width:560px}
+.s-Diajukan{background:#fff3cd;color:#7a5b00}
+.s-Disetujui{background:#e0f5e8;color:#14532d}
+#printRoot{display:none}
+@media(max-width:600px){.paper{padding:20px 18px}}
+@media print{
+  body>*{display:none!important}
+  body>#printRoot{display:block!important}
+  #printRoot .paper{padding:0!important;border:0!important;min-width:0!important}
+  @page{margin:2cm}
+}
 </style>
 </head>
 <body>
@@ -186,6 +209,7 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
       <a href="#profil">Profil</a>
       <a href="#alur">Alur</a>
       <a href="#pesan">Form Pesan</a>
+      <a href="#surat">Pengajuan Surat</a>
       <a href="#kontak">Kontak</a>
     </nav>
     <div class="nav-actions">
@@ -209,6 +233,7 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
       <p>BAKPK menyediakan kanal pengaduan resmi agar mahasiswa dapat menyampaikan keluhan, saran, dan aspirasi secara aman, transparan, dan ditindaklanjuti.</p>
       <div class="hero-btns">
         <a href="#pesan" class="btn btn-gold">Sampaikan Pengaduan →</a>
+        <a href="#surat" class="btn btn-ghost">Ajukan Surat</a>
         <a href="#profil" class="btn btn-ghost">Kenali BAKPK</a>
       </div>
     </div>
@@ -310,6 +335,41 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
   </div>
 </section>
 
+<!-- PENGAJUAN SURAT -->
+<section id="surat" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap form-grid">
+    <div>
+      <span class="eyebrow">Pengajuan Surat</span>
+      <h2 class="title">Ajukan Surat Online</h2>
+      <p class="sub">Pilih jenis surat, isi data yang diminta, lalu kirim. Surat disusun otomatis dari template, bisa dilihat, dicetak, atau diunduh sebagai file Word, dan statusnya dapat dipantau di sini.</p>
+      <ul class="info-list">
+        <li><span>📝</span><div><b>Template siap pakai</b><small>Cuti, dispensasi, izin, keterangan aktif kuliah, pengantar magang, dan lainnya.</small></div></li>
+        <li><span>🖨️</span><div><b>Cetak atau unduh</b><small>Gunakan tombol Lihat surat pada riwayat pengajuan.</small></div></li>
+        <li><span>📌</span><div><b>Pantau status</b><small>Diajukan, Diverifikasi, Disetujui, Ditolak, atau Selesai, lengkap dengan catatan dari BAKPK.</small></div></li>
+      </ul>
+      <div class="history" id="srHistory" style="display:none">
+        <h3>Riwayat Pengajuan Surat</h3>
+        <div id="srList"></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="lock" id="srLock">Silakan <a href="#" onclick="openModal('login');return false" style="color:var(--blue);font-weight:700">masuk</a> atau <a href="#" onclick="openModal('register');return false" style="color:var(--blue);font-weight:700">daftar</a> terlebih dahulu untuk mengajukan surat.</div>
+      <div class="alert" id="srAlert"></div>
+      <label>Pilih jenis surat</label>
+      <div class="sr-types" id="srTypes"></div>
+      <form id="srForm" novalidate>
+        <div id="srFormBody" style="display:none">
+          <h3 id="srTitle" style="color:var(--navy);margin-bottom:4px"></h3>
+          <p class="hint" id="srWho" style="margin:0 0 14px"></p>
+          <div id="srFields"></div>
+          <button class="btn btn-blue btn-block" type="submit">Kirim Pengajuan</button>
+          <p class="note">Pengajuan yang sudah dikirim tidak dapat diubah. Jika ada kesalahan, hubungi BAKPK atau ajukan ulang. Siapkan dokumen pendukung bila diminta BAKPK.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section style="padding-top:0" id="kontak">
   <div class="wrap">
@@ -328,7 +388,7 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
   <div class="wrap">
     <div class="foot">
       <div><h4>BAKPK</h4><p>Layanan pengaduan mahasiswa berbasis web. Prototipe projek mahasiswa.</p></div>
-      <div><h4>Menu</h4><a href="#profil">Profil</a><a href="#alur">Alur Layanan</a><a href="#pesan">Form Pesan</a><a href="#" id="goAdmin">Admin BAKPK</a></div>
+      <div><h4>Menu</h4><a href="#profil">Profil</a><a href="#alur">Alur Layanan</a><a href="#pesan">Form Pesan</a><a href="#surat">Pengajuan Surat</a><a href="#" id="goAdmin">Admin BAKPK</a></div>
       <div><h4>Kontak</h4><a>📍 Gedung Kemahasiswaan, Kampus</a><a>✉️ bakpk@contoh.ac.id</a><a>☎️ (021) 000-0000</a></div>
     </div>
     <div class="copy">© <span id="yr"></span> BAKPK. Seluruh hak dilindungi.</div>
@@ -357,6 +417,11 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
     </section>
 
     <section id="adApp">
+      <div class="tabs">
+        <button class="tab on" id="adTabP" type="button">Pengaduan</button>
+        <button class="tab" id="adTabS" type="button">Pengajuan Surat</button>
+      </div>
+      <div id="adPaneP">
       <div class="ad-stats" id="adStats"></div>
       <div class="ad-tools">
         <input type="search" id="adQ" placeholder="Cari tiket, subjek, isi, atau nama...">
@@ -372,6 +437,26 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
         </table>
         <div class="ad-empty" id="adEmpty" style="display:none">Belum ada pengaduan yang cocok.</div>
       </div></div>
+      </div><!-- /adPaneP -->
+
+      <div id="adPaneS" style="display:none">
+        <div class="alert" id="suMsg"></div>
+        <div class="ad-stats" id="suStats"></div>
+        <div class="ad-tools">
+          <input type="search" id="suQ" placeholder="Cari tiket, nama, NIM, atau jenis surat...">
+          <select id="suFStatus" style="width:auto"><option value="">Semua status</option></select>
+          <select id="suFJenis" style="width:auto"><option value="">Semua jenis</option></select>
+          <button class="btn btn-line" id="suReload" type="button">Muat ulang</button>
+          <button class="btn btn-blue" id="suCsv" type="button">Ekspor CSV</button>
+        </div>
+        <div class="ad-card"><div class="ad-scroll">
+          <table class="ad-table">
+            <thead><tr><th>Tiket</th><th>Jenis surat</th><th>Pemohon</th><th>Tanggal</th><th>Status</th></tr></thead>
+            <tbody id="suRows"></tbody>
+          </table>
+          <div class="ad-empty" id="suEmpty" style="display:none">Belum ada pengajuan surat yang cocok.</div>
+        </div></div>
+      </div>
     </section>
   </div>
 </div>
@@ -398,6 +483,47 @@ footer a{display:block;margin-bottom:6px}footer a:hover{color:var(--gold)}
   </div>
 </div>
 
+
+<div class="modal" id="adSuDetail">
+  <div class="box" style="max-width:600px">
+    <button class="x" id="sdClose" aria-label="Tutup">×</button>
+    <span class="badge" id="sdStatus"></span>
+    <h3 id="sdJudul" style="margin-top:6px;padding-right:24px"></h3>
+    <dl class="ad-meta">
+      <div><dt>Tiket</dt><dd id="sdTiket"></dd></div>
+      <div><dt>Pemohon</dt><dd id="sdNama"></dd></div>
+      <div><dt>NIM / Prodi</dt><dd id="sdNim"></dd></div>
+      <div><dt>Email</dt><dd id="sdEmail"></dd></div>
+      <div><dt>Diajukan</dt><dd id="sdTgl"></dd></div>
+    </dl>
+    <h4 style="color:var(--navy);margin:4px 0 8px">Isian pemohon</h4>
+    <dl class="ad-meta" id="sdIsian" style="grid-template-columns:1fr"></dl>
+    <div class="field" style="margin-top:6px">
+      <label for="sdCatatan">Catatan untuk mahasiswa (wajib diisi jika ditolak)</label>
+      <textarea id="sdCatatan" maxlength="500" style="min-height:70px"></textarea>
+    </div>
+    <div class="ad-upd">
+      <select id="sdSel"></select>
+      <button class="btn btn-blue" id="sdSave" type="button">Simpan status</button>
+      <button class="btn btn-line" id="sdLihat" type="button">Lihat surat</button>
+    </div>
+    <div class="ad-note" id="sdNote"></div>
+  </div>
+</div>
+
+<div class="modal" id="m-surat">
+  <div class="box" style="max-width:840px">
+    <button class="x" id="lsClose" aria-label="Tutup">×</button>
+    <h3 style="margin-bottom:10px">Pratinjau Surat</h3>
+    <div id="lsBody" style="overflow-x:auto"></div>
+    <div class="ad-upd" style="margin-top:14px">
+      <button class="btn btn-blue" id="lsPrint" type="button">Cetak / Simpan PDF</button>
+      <button class="btn btn-line" id="lsWord" type="button">Unduh Word (.doc)</button>
+    </div>
+    <div class="ad-note" id="lsNote"></div>
+  </div>
+</div>
+<div id="printRoot"></div>
 
 <!-- MODAL LOGIN -->
 <div class="modal" id="m-login" onclick="if(event.target===this)closeModal()">
@@ -481,7 +607,7 @@ function busy(btn, on, label){
 function goTo(id){ const el = $(id); if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}); };
 
-document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeModal(); closeDetail(); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeModal(); closeDetail(); closeLetter(); closeSuDetail(); } });
 $('yr').textContent = new Date().getFullYear();
 
 /* Tautan # di dalam iframe Apps Script tidak boleh pindah halaman: scroll saja */
@@ -505,10 +631,12 @@ function render(){
     $('uname').textContent = '👤 ' + session.nama.split(' ')[0];
     $('f_nama').value = session.nama; $('f_nim').value = session.nim; $('f_email').value = session.email;
     loadHistory();
+    loadSuratHistory();
   }else{
     ['f_nama', 'f_nim', 'f_email'].forEach(id => $(id).value = '');
     $('history').style.display = 'none';
   }
+  renderSuratState();
 }
 
 async function loadHistory(){
@@ -604,8 +732,10 @@ async function adminInit(){ if(adminKey) await adminLoad(); else adGate(''); }
 async function adminLoad(){
   try{ data = await run('apiAdminList', adminKey); }
   catch(e){ adminKey = ''; adGate(e.message); return false; }
+  try{ suData = await run('apiAdminSuratList', adminKey); suErr = ''; }
+  catch(e){ suData = []; suErr = 'Daftar surat belum bisa dimuat: ' + e.message; }
   $('adGate').style.display = 'none'; $('adApp').style.display = 'block'; $('adLogout').style.display = 'inline-flex';
-  adStats(); adRows();
+  adStats(); adRows(); suSt(); suRows();
   return true;
 }
 function adStats(){
@@ -700,8 +830,350 @@ $('adCsv').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
+/* ---------- surat: template, form, riwayat, pratinjau, cetak ---------- */
+const SURAT_STATUS = ['Diajukan', 'Diverifikasi', 'Disetujui', 'Ditolak', 'Selesai'];
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+let TPL = null, tplErr = '', selTpl = null, suHist = [], letterCtx = null;
+
+function mk(tag, css, text){
+  const e = document.createElement(tag);
+  if(css) e.style.cssText = css;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function tplById(id){ return TPL ? (TPL.templates.find(t => t.id === id) || null) : null; }
+function tplName(id){ const t = tplById(id); return t ? t.nama : String(id || ''); }
+function fmtYmd(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? Number(m[3]) + ' ' + BULAN[Number(m[2]) - 1] + ' ' + m[1] : '';
+}
+function fmtDateObj(iso){
+  const d = new Date(iso);
+  return isNaN(d) ? '' : d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+async function loadTemplates(){
+  try{ TPL = await run('apiTemplateSurat'); tplErr = ''; }
+  catch(e){ TPL = null; tplErr = e.message; }
+  renderTypes();
+  fillSuFilters();
+  renderSuHist();
+  if(adminKey) suRows();
+}
+
+/* Menyusun isi surat dari template + isian + data pemohon. Mengembalikan null bila template belum termuat. */
+function buildLetter(item, user){
+  const tpl = tplById(item.jenis);
+  if(!tpl) return null;
+  const cfg = TPL.config, d = item.data || {};
+  const vars = { nama: user.nama, nim: user.nim, prodi: user.prodi || '', email: user.email || '' };
+  tpl.fields.forEach(f => { const v = d[f.key] || ''; vars[f.key] = f.type === 'date' ? fmtYmd(v) : String(v); });
+  vars.periode = (d.tanggal_mulai && d.tanggal_selesai)
+    ? (d.tanggal_mulai === d.tanggal_selesai ? fmtYmd(d.tanggal_mulai) : fmtYmd(d.tanggal_mulai) + ' sampai ' + fmtYmd(d.tanggal_selesai))
+    : '';
+  const fill = s => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => (vars[k] == null ? '' : vars[k]));
+  const paragraphs = [];
+  tpl.isi.forEach(p => {
+    const keys = Array.from(String(p).matchAll(/\{\{(\w+)\}\}/g)).map(m => m[1]);
+    if(keys.some(k => !vars[k])) return; // lewati paragraf yang isiannya kosong (isian opsional)
+    paragraphs.push(fill(p));
+  });
+  const approved = item.status === 'Disetujui' || item.status === 'Selesai';
+  return {
+    cfg: cfg, tiket: item.tiket || '', perihal: fill(tpl.perihal),
+    tanggal: cfg.kota + ', ' + fmtDateObj(item.created_at || new Date().toISOString()),
+    identitas: [['Nama', user.nama], ['NIM', user.nim], ['Program Studi', user.prodi || '-'], ['Email', user.email || '-']],
+    paragraphs: paragraphs, penutup: cfg.penutup, nama: user.nama, nim: user.nim,
+    approved: approved, status: item.status || '', disetujui: approved ? fmtDateObj(item.updated_at) : ''
+  };
+}
+
+/* Menggambar surat ke dalam elemen. Semua teks lewat textContent (aman dari XSS). Gaya inline agar ikut saat diunduh ke Word. */
+function renderLetter(root, L){
+  root.textContent = '';
+  const paper = mk('div', 'font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.6;color:#000;background:#fff');
+  paper.className = 'paper';
+  if(!L.approved){
+    paper.append(mk('div', 'border:1px dashed #888;color:#555;font-size:10pt;text-align:center;padding:4px;margin-bottom:14px', 'DRAFT: belum disetujui BAKPK (status: ' + L.status + ')'));
+  }
+  const kop = mk('div', 'text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:16px');
+  kop.append(mk('div', 'font-weight:bold;font-size:14pt;text-transform:uppercase', L.cfg.institusi), mk('div', 'font-weight:bold;font-size:13pt', L.cfg.unit));
+  paper.append(kop);
+  paper.append(mk('div', 'text-align:right', L.tanggal));
+
+  const meta = mk('table', 'border-collapse:collapse;margin:10px 0');
+  [['Nomor pengajuan', L.tiket || '-'], ['Perihal', L.perihal]].forEach(r => {
+    const tr = mk('tr'); tr.append(mk('td', 'padding:0 8px 0 0;vertical-align:top;white-space:nowrap', r[0]), mk('td', 'padding:0 8px 0 0;vertical-align:top', ':'), mk('td', 'padding:0;vertical-align:top;font-weight:bold', r[1]));
+    meta.append(tr);
+  });
+  paper.append(meta);
+  paper.append(mk('div', 'margin-top:8px', 'Kepada Yth.'), mk('div', 'font-weight:bold', L.cfg.penerima), mk('div', '', L.cfg.institusi), mk('div', '', 'di Tempat'));
+
+  paper.append(mk('p', 'margin:14px 0 6px', 'Dengan hormat,'), mk('p', 'margin:0 0 6px', 'Saya yang bertanda tangan di bawah ini:'));
+  const idt = mk('table', 'border-collapse:collapse;margin:0 0 10px 20px');
+  L.identitas.forEach(r => {
+    const tr = mk('tr'); tr.append(mk('td', 'padding:0 8px 0 0;white-space:nowrap', r[0]), mk('td', 'padding:0 8px 0 0', ':'), mk('td', 'padding:0', r[1]));
+    idt.append(tr);
+  });
+  paper.append(idt);
+  L.paragraphs.forEach(p => paper.append(mk('p', 'margin:0 0 8px;text-align:justify;white-space:pre-wrap', p)));
+  paper.append(mk('p', 'margin:0 0 8px;text-align:justify', L.penutup));
+
+  const sig = mk('div', 'margin-top:22px;text-align:right');
+  sig.append(mk('div', '', 'Hormat saya,'), mk('div', 'height:60px'), mk('div', 'font-weight:bold;text-decoration:underline', L.nama), mk('div', '', 'NIM. ' + L.nim));
+  paper.append(sig);
+  if(L.approved) paper.append(mk('div', 'margin-top:14px;font-size:10pt;color:#333', 'Pengajuan ini telah disetujui oleh ' + L.cfg.unit + (L.disetujui ? ' pada ' + L.disetujui : '') + '.'));
+  root.append(paper);
+}
+
+function openLetter(item, user){
+  const L = buildLetter(item, user);
+  if(!L) return false;
+  letterCtx = item;
+  renderLetter($('lsBody'), L);
+  $('lsNote').textContent = '';
+  $('m-surat').classList.add('open');
+  return true;
+}
+function closeLetter(){ $('m-surat').classList.remove('open'); letterCtx = null; }
+
+$('lsClose').addEventListener('click', closeLetter);
+$('m-surat').addEventListener('click', e => { if(e.target === $('m-surat')) closeLetter(); });
+$('lsPrint').addEventListener('click', () => {
+  const paper = $('lsBody').firstChild; if(!paper) return;
+  const root = $('printRoot'); root.textContent = ''; root.append(paper.cloneNode(true));
+  try{ window.print(); }
+  catch(e){ $('lsNote').textContent = 'Dialog cetak tidak tersedia di browser ini. Gunakan tombol Unduh Word.'; }
+  setTimeout(() => { root.textContent = ''; }, 1500);
+});
+$('lsWord').addEventListener('click', () => {
+  const paper = $('lsBody').firstChild; if(!paper) return;
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Surat</title></head><body>' + paper.outerHTML + '</body></html>';
+  const blob = new Blob(['﻿' + html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'surat-' + ((letterCtx && letterCtx.tiket) || 'bakpk') + '.doc';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+/* ----- sisi mahasiswa ----- */
+function renderTypes(){
+  const box = $('srTypes'); box.textContent = '';
+  const a = $('srAlert');
+  if(!TPL){ if(tplErr) show(a, 'err', 'Template surat belum bisa dimuat: ' + tplErr); return; }
+  if(a.classList.contains('err')) { a.className = 'alert'; a.textContent = ''; }
+  TPL.templates.forEach(t => {
+    const b = mk('button'); b.type = 'button'; b.className = 'sr-type'; b.dataset.id = t.id;
+    b.append(mk('b', '', t.nama), mk('small', '', t.deskripsi));
+    b.addEventListener('click', () => pickType(t.id));
+    box.append(b);
+  });
+  if(selTpl) pickType(selTpl.id);
+}
+
+function pickType(id){
+  selTpl = tplById(id);
+  document.querySelectorAll('.sr-type').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  const box = $('srFields'); box.textContent = '';
+  if(!selTpl){ $('srFormBody').style.display = 'none'; return; }
+  $('srFormBody').style.display = 'block';
+  $('srTitle').textContent = selTpl.nama;
+  selTpl.fields.forEach(f => {
+    const wrap = mk('div'); wrap.className = 'field';
+    const lab = mk('label', '', f.label + (f.required === false ? ' (opsional)' : '')); lab.htmlFor = 'sr_' + f.key;
+    let inp;
+    if(f.type === 'textarea'){ inp = mk('textarea', 'min-height:90px'); inp.maxLength = f.max || 1000; }
+    else if(f.type === 'select'){
+      inp = mk('select');
+      const o0 = mk('option', '', 'Pilih...'); o0.value = ''; inp.append(o0);
+      f.options.forEach(v => { const o = mk('option', '', v); o.value = v; inp.append(o); });
+    }else{
+      inp = mk('input');
+      inp.type = f.type === 'date' ? 'date' : (f.type === 'number' ? 'number' : 'text');
+      if(f.type === 'number'){ inp.min = f.min; inp.max = f.max; }
+      else if(f.type === 'text'){ inp.maxLength = f.max || 150; }
+    }
+    inp.id = 'sr_' + f.key;
+    if(f.placeholder) inp.placeholder = f.placeholder;
+    wrap.append(lab, inp);
+    if(f.hint){ const h = mk('div', '', f.hint); h.className = 'hint'; wrap.append(h); }
+    box.append(wrap);
+  });
+}
+
+function renderSuratState(){
+  $('srLock').style.display = session ? 'none' : 'block';
+  $('srWho').textContent = session
+    ? 'Surat dibuat atas nama ' + session.nama + ' (NIM ' + session.nim + (session.prodi ? ', ' + session.prodi : '') + '). Pastikan data akunmu benar.'
+    : '';
+  if(!session){ suHist = []; renderSuHist(); }
+}
+
+async function loadSuratHistory(){
+  try{ suHist = await run('apiRiwayatSurat', tokenStore.get()); }
+  catch(e){ suHist = []; }
+  renderSuHist();
+}
+
+function renderSuHist(){
+  const box = $('srList'); box.textContent = '';
+  $('srHistory').style.display = (session && suHist.length) ? 'block' : 'none';
+  if(!session) return;
+  suHist.forEach(it => {
+    const row = mk('div'); row.className = 'h-item'; row.style.flexWrap = 'wrap';
+    const left = mk('div'); left.style.flex = '1'; left.style.minWidth = '180px';
+    const small = mk('small', '', it.tiket + ' • ' + fmtDate(it.created_at));
+    left.append(mk('b', '', tplName(it.jenis)), mk('br'), small);
+    if(it.catatan) left.append(mk('div', 'margin-top:6px;font-size:.84rem;color:#334', 'Catatan BAKPK: ' + it.catatan));
+    const right = mk('div', 'display:flex;gap:8px;align-items:center');
+    const badge = mk('span', '', it.status); badge.className = 'badge s-' + it.status;
+    const view = mk('button', 'padding:6px 12px;font-size:.8rem', 'Lihat surat'); view.type = 'button'; view.className = 'btn btn-line';
+    view.addEventListener('click', () => {
+      if(!openLetter(it, session)) show($('srAlert'), 'err', 'Template surat belum termuat. Muat ulang halaman.');
+    });
+    right.append(badge, view);
+    row.append(left, right); box.append(row);
+  });
+}
+
+$('srForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = $('srAlert'), btn = e.target.querySelector('button[type=submit]');
+  if(!session){ openModal('login'); return; }
+  if(!selTpl) return show(a, 'err', 'Pilih jenis surat terlebih dahulu.');
+  const d = {};
+  selTpl.fields.forEach(f => { d[f.key] = $('sr_' + f.key).value; });
+  busy(btn, true, 'Mengirim...');
+  try{
+    const r = await run('apiAjukanSurat', tokenStore.get(), { jenis: selTpl.id, data: d });
+    show(a, 'ok', 'Pengajuan terkirim! Nomor: ' + r.tiket + '. Pantau statusnya di Riwayat Pengajuan Surat.');
+    selTpl.fields.forEach(f => { $('sr_' + f.key).value = ''; });
+    loadSuratHistory();
+  }catch(err){
+    if(/silakan masuk|sesi berakhir/i.test(err.message)){ tokenStore.set(''); session = null; render(); }
+    show(a, 'err', err.message);
+  }finally{ busy(btn, false); }
+});
+
+/* ----- sisi admin: tab dan daftar surat ----- */
+let suData = [], suErr = '', suCur = null;
+fillSelect($('suFStatus'), SURAT_STATUS); fillSelect($('sdSel'), SURAT_STATUS);
+
+function fillSuFilters(){
+  const sel = $('suFJenis'); const keep = sel.value;
+  while(sel.options.length > 1) sel.remove(1);
+  if(TPL) TPL.templates.forEach(t => { const o = mk('option', '', t.nama); o.value = t.id; sel.append(o); });
+  sel.value = keep;
+}
+
+function adTab(which){
+  const s = which === 'surat';
+  $('adPaneP').style.display = s ? 'none' : 'block';
+  $('adPaneS').style.display = s ? 'block' : 'none';
+  $('adTabP').classList.toggle('on', !s);
+  $('adTabS').classList.toggle('on', s);
+}
+$('adTabP').addEventListener('click', () => adTab('pengaduan'));
+$('adTabS').addEventListener('click', () => adTab('surat'));
+
+function suSt(){
+  const box = $('suStats'); box.textContent = '';
+  const c = {}; SURAT_STATUS.forEach(s => c[s] = 0);
+  suData.forEach(d => { c[d.status] = (c[d.status] || 0) + 1; });
+  [['Total', suData.length]].concat(SURAT_STATUS.map(s => [s, c[s]])).forEach(p => {
+    const d = mk('div'); d.className = 'ad-stat';
+    d.append(mk('span', '', p[0]), mk('b', '', p[1])); box.append(d);
+  });
+  $('adTabS').textContent = 'Pengajuan Surat (' + suData.length + ')';
+  $('adTabP').textContent = 'Pengaduan (' + data.length + ')';
+  const m = $('suMsg');
+  if(suErr) show(m, 'err', suErr); else { m.className = 'alert'; m.textContent = ''; }
+}
+function suFiltered(){
+  const q = $('suQ').value.trim().toLowerCase(), fs = $('suFStatus').value, fj = $('suFJenis').value;
+  return suData.filter(d => (!fs || d.status === fs) && (!fj || d.jenis === fj) &&
+    (!q || [d.tiket, d.nama, d.nim, tplName(d.jenis)].some(v => String(v).toLowerCase().includes(q))));
+}
+function suRows(){
+  const rows = $('suRows'); rows.textContent = '';
+  const list = suFiltered();
+  $('suEmpty').style.display = list.length ? 'none' : 'block';
+  list.forEach(d => {
+    const tr = mk('tr');
+    const t1 = mk('td', '', d.tiket);
+    const t2 = mk('td'); t2.append(mk('div', '', tplName(d.jenis))); t2.firstChild.className = 'ad-subj';
+    const t3 = mk('td'); t3.append(mk('div', '', d.nama)); const ni = mk('div', '', d.nim); ni.className = 'ad-small'; t3.append(ni);
+    const t4 = mk('td', '', fmtDate(d.created_at)); t4.className = 'ad-small';
+    const t5 = mk('td'); t5.append(badge(d.status));
+    tr.append(t1, t2, t3, t4, t5);
+    tr.addEventListener('click', () => openSuDetail(d));
+    rows.append(tr);
+  });
+}
+function suUser(d){ return { nama: d.nama, nim: d.nim, prodi: d.prodi, email: d.email }; }
+
+function openSuDetail(d){
+  suCur = d;
+  const st = $('sdStatus'); st.className = 'badge s-' + d.status; st.textContent = d.status;
+  $('sdJudul').textContent = tplName(d.jenis);
+  $('sdTiket').textContent = d.tiket; $('sdNama').textContent = d.nama;
+  $('sdNim').textContent = d.nim + ' / ' + (d.prodi || '-'); $('sdEmail').textContent = d.email || '-';
+  $('sdTgl').textContent = fmtDate(d.created_at);
+  const box = $('sdIsian'); box.textContent = '';
+  const tpl = tplById(d.jenis);
+  const fields = tpl ? tpl.fields : Object.keys(d.data || {}).map(k => ({ key: k, label: k, type: 'text' }));
+  fields.forEach(f => {
+    const v = (d.data || {})[f.key];
+    const item = mk('div'); item.append(mk('dt', '', f.label), mk('dd', 'white-space:pre-wrap', f.type === 'date' ? (fmtYmd(v) || '-') : (v || '-')));
+    box.append(item);
+  });
+  $('sdSel').value = d.status; $('sdCatatan').value = d.catatan || '';
+  const n = $('sdNote'); n.textContent = ''; n.className = 'ad-note';
+  $('adSuDetail').classList.add('open');
+}
+function closeSuDetail(){ $('adSuDetail').classList.remove('open'); suCur = null; }
+
+$('sdSave').addEventListener('click', async () => {
+  if(!suCur) return;
+  const btn = $('sdSave'), n = $('sdNote'), status = $('sdSel').value, catatan = $('sdCatatan').value;
+  btn.disabled = true;
+  try{
+    await run('apiAdminSuratStatus', adminKey, suCur.tiket, status, catatan);
+    suCur.status = status; suCur.catatan = catatan.trim().slice(0, 500); suCur.updated_at = new Date().toISOString();
+    const st = $('sdStatus'); st.className = 'badge s-' + status; st.textContent = status;
+    n.textContent = 'Status diperbarui. Mahasiswa melihat status dan catatan ini di riwayatnya.'; n.className = 'ad-note ok';
+    suSt(); suRows();
+  }catch(e){ n.textContent = e.message; n.className = 'ad-note err'; }
+  finally{ btn.disabled = false; }
+});
+$('sdLihat').addEventListener('click', () => {
+  if(!suCur) return;
+  if(!openLetter(suCur, suUser(suCur))){ const n = $('sdNote'); n.textContent = 'Template surat belum termuat.'; n.className = 'ad-note err'; }
+});
+$('sdClose').addEventListener('click', closeSuDetail);
+$('adSuDetail').addEventListener('click', e => { if(e.target === $('adSuDetail')) closeSuDetail(); });
+['suQ', 'suFStatus', 'suFJenis'].forEach(id => $(id).addEventListener('input', suRows));
+$('suReload').addEventListener('click', adminLoad);
+
+$('suCsv').addEventListener('click', () => {
+  const head = ['Tiket', 'Tanggal', 'Jenis surat', 'Status', 'Nama', 'NIM', 'Prodi', 'Email', 'Isian', 'Catatan'];
+  const lines = [head.map(csvCell).join(',')];
+  suFiltered().forEach(d => {
+    const tpl = tplById(d.jenis);
+    const isian = (tpl ? tpl.fields : []).map(f => f.label + ': ' + ((d.data || {})[f.key] || '-')).join('; ');
+    lines.push([d.tiket, d.created_at, tplName(d.jenis), d.status, d.nama, d.nim, d.prodi, d.email, isian, d.catatan].map(csvCell).join(','));
+  });
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'pengajuan-surat-bakpk.csv';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
 /* ---------- mulai ---------- */
 (async function init(){
+  loadTemplates();
   if(tokenStore.get()){
     try{ session = await run('apiMe', tokenStore.get()); }catch(e){ tokenStore.set(''); }
   }

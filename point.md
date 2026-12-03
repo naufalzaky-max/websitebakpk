@@ -134,3 +134,38 @@ Terakhir diperbarui: 2 Desember 2026
 ### Catatan
 - Ubah kode lalu deploy sebagai "New version", jika tidak URL lama tetap memakai kode lama.
 - Jangan edit manual kolom id/tiket/pass_hash di Sheets.
+
+## Sesi 7: Fitur Pengajuan Surat (versi Google Apps Script)
+
+### Permintaan
+- Tambah fitur pengajuan surat dengan beberapa template: surat cuti, dispen, perizinan, dll.
+
+### Keputusan
+- Ditambahkan ke versi **Google Apps Script** (yang terbaru). Versi `server.py` (SQLite) BELUM punya fitur ini, bisa di-port jika diminta.
+
+### Yang dibuat/diubah (folder `apps-script/`)
+- `Surat.gs` (BARU): `SURAT_CONFIG` (kop: institusi/kota, perlu diganti), `SURAT_TEMPLATES` (7 jenis: cuti, dispensasi, izin, aktif, pengantar, kegiatan, lainnya), validasi, API: apiTemplateSurat, apiAjukanSurat, apiRiwayatSurat, apiAdminSuratList, apiAdminSuratStatus.
+- `Code.gs`: sheet baru `Surat` di HEADERS, `apiLogin`/`apiMe` kini mengembalikan prodi.
+- `index.html`: bagian "Pengajuan Surat" (kartu jenis surat, form dinamis, riwayat, Lihat surat), pratinjau surat (cetak / unduh Word), tab "Pengajuan Surat" di dashboard admin (statistik, cari/filter, detail, ubah status + catatan, CSV).
+- `PANDUAN-APPS-SCRIPT.md`: bagian H (cara memperbarui, menyesuaikan kop, langkah mahasiswa/admin, menambah template).
+
+### Aturan
+- Status surat: Diajukan, Diverifikasi, Disetujui, Ditolak, Selesai. Ditolak wajib catatan. Mahasiswa melihat status + catatan.
+- Maksimal 5 pengajuan berstatus Diajukan per mahasiswa. Surat berlabel DRAFT sampai Disetujui/Selesai.
+- Tiket surat: SRT-0001, dst. Template dirender di browser dengan textContent (aman XSS); paragraf dengan isian opsional kosong dilewati.
+
+### Cara memperbarui yang sudah di-deploy
+1. Ganti Code.gs dan index.html, tambah berkas Surat.gs.
+2. Jalankan setupDatabase sekali lagi (menambah sheet Surat; data lama aman).
+3. Ubah SURAT_CONFIG (institusi, kota).
+4. Deploy > Manage deployments > New version.
+
+### Hasil uji
+- Backend (simulasi layanan Google): 45 uji lama + 35 uji surat lolos.
+- Browser Chromium end-to-end dengan google.script.run disimulasikan: 22 langkah lolos (daftar, ajukan, validasi, pratinjau, cetak, unduh Word, XSS, admin, CSV, ponsel 390px), tanpa error konsol; tangkapan layar diperiksa.
+- BELUM diuji di Google Apps Script sungguhan: dialog cetak dan unduhan di dalam iframe Web App, kecepatan hash.
+
+### Langkah lanjutan
+1. Ganti teks template dengan aturan/format resmi kampus; tambah nomor surat resmi, tanda tangan/stempel.
+2. Upload lampiran, pembatalan pengajuan oleh mahasiswa, notifikasi email saat status berubah.
+3. Port fitur surat ke versi server.py.

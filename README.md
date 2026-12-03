@@ -34,5 +34,5 @@ Ini prototipe. Untuk penggunaan publik: pasang HTTPS, backup `bakpk.db` berkala,
 
 ## Versi Google Apps Script (tanpa server sendiri)
 Folder [`apps-script/`](apps-script/) berisi versi yang berjalan di Google Apps Script dengan database Google Sheets:
-`Code.gs`, `Setup.gs`, `index.html`, dan `appsscript.json`. Langkah memasang ada di
+`Code.gs`, `Setup.gs`, `Surat.gs`, `index.html`, dan `appsscript.json`. Termasuk fitur **pengajuan surat** (cuti, dispensasi, izin, keterangan aktif kuliah, pengantar magang, izin kegiatan, dan lainnya) dengan template yang bisa diedit. Langkah memasang ada di
 [`apps-script/PANDUAN-APPS-SCRIPT.md`](apps-script/PANDUAN-APPS-SCRIPT.md).

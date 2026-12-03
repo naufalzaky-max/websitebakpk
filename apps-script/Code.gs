@@ -11,17 +11,20 @@
 const SHEET_USERS = 'Users';
 const SHEET_SESSIONS = 'Sessions';
 const SHEET_ADUAN = 'Pengaduan';
+const SHEET_SURAT = 'Surat';
 
 const HEADERS = {
   [SHEET_USERS]: ['id', 'nama', 'nim', 'prodi', 'email', 'pass_hash', 'created_at'],
   [SHEET_SESSIONS]: ['token_hash', 'user_id', 'expires_at'],
-  [SHEET_ADUAN]: ['id', 'tiket', 'user_id', 'kategori', 'subjek', 'pesan', 'anonim', 'status', 'created_at', 'updated_at']
+  [SHEET_ADUAN]: ['id', 'tiket', 'user_id', 'kategori', 'subjek', 'pesan', 'anonim', 'status', 'created_at', 'updated_at'],
+  [SHEET_SURAT]: ['id', 'tiket', 'user_id', 'jenis', 'data', 'status', 'catatan', 'created_at', 'updated_at']
 };
 
 // indeks kolom (mulai dari 0)
 const U = { ID: 0, NAMA: 1, NIM: 2, PRODI: 3, EMAIL: 4, PASS: 5, CREATED: 6 };
 const S = { TOKEN: 0, USER: 1, EXP: 2 };
 const A = { ID: 0, TIKET: 1, USER: 2, KAT: 3, SUBJ: 4, PESAN: 5, ANON: 6, STATUS: 7, CREATED: 8, UPDATED: 9 };
+const SR = { ID: 0, TIKET: 1, USER: 2, JENIS: 3, DATA: 4, STATUS: 5, CATATAN: 6, CREATED: 7, UPDATED: 8 };
 
 const KATEGORI = ['Akademik', 'Fasilitas', 'Kemahasiswaan', 'Administrasi', 'Lainnya'];
 const STATUS = ['Diterima', 'Diverifikasi', 'Diproses', 'Selesai', 'Ditolak'];
@@ -95,7 +98,7 @@ function apiLogin(d) {
       appendRow_(sh, [toHex_(sha256Str_(token)), user[U.ID], expires]);
       purgeSessions_(sh);
     });
-    return { token: token, user: { nama: user[U.NAMA], nim: String(user[U.NIM]), email: user[U.EMAIL] } };
+    return { token: token, user: { nama: user[U.NAMA], nim: String(user[U.NIM]), email: user[U.EMAIL], prodi: user[U.PRODI] } };
   });
 }
 
@@ -118,7 +121,7 @@ function apiLogout(token) {
 function apiMe(token) {
   return handle_(function () {
     const u = requireUser_(token);
-    return { nama: u[U.NAMA], nim: String(u[U.NIM]), email: u[U.EMAIL] };
+    return { nama: u[U.NAMA], nim: String(u[U.NIM]), email: u[U.EMAIL], prodi: u[U.PRODI] };
   });
 }
 
