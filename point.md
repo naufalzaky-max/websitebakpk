@@ -169,3 +169,10 @@ Terakhir diperbarui: 2 Desember 2026
 1. Ganti teks template dengan aturan/format resmi kampus; tambah nomor surat resmi, tanda tangan/stempel.
 2. Upload lampiran, pembatalan pengajuan oleh mahasiswa, notifikasi email saat status berubah.
 3. Port fitur surat ke versi server.py.
+
+## Sesi 8 - Laporan Word (Basis Data)
+- Template: Laporan_Project_Basis_Data_Antrian_Puskesmas.docx (struktur BAB I-IV, format Arial, tabel header biru muda, kode Courier).
+- Hasil: Laporan_Project_Basis_Data_BAKPK.docx (25 halaman): ERD awal (2 entitas) -> revisi (4 entitas: users, sessions, pengaduan, surat), LRS, DDL/DML MySQL, 6 query + hasil, 12 tampilan UI.
+- Hasil query dijalankan di SQLite (MySQL tidak tersedia); sintaks kompatibel MySQL.
+- Perlu diisi user: nama, NIM, kelas, dosen, prodi/kampus (sorotan kuning di sampul).
+- Referensi: Sitanggang dkk. (2024) TAMIKA; Putri (2026) UMS. Verifikasi sendiri sebelum dikumpulkan.
