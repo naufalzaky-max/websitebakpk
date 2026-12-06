@@ -176,3 +176,6 @@ Terakhir diperbarui: 2 Desember 2026
 - Hasil query dijalankan di SQLite (MySQL tidak tersedia); sintaks kompatibel MySQL.
 - Perlu diisi user: nama, NIM, kelas, dosen, prodi/kampus (sorotan kuning di sampul).
 - Referensi: Sitanggang dkk. (2024) TAMIKA; Putri (2026) UMS. Verifikasi sendiri sebelum dikumpulkan.
+
+## Sesi 9 - Catatan presentasi
+- Dibuat Catatan_Presentasi_Laporan_BAKPK.md: alur 10-12 menit, poin per bab, demo, antisipasi tanya jawab, checklist.
